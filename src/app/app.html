@@ -1,0 +1,79 @@
+<div class="container mt-4" data-bs-theme="dark">
+  <h2 class="text-center mb-4 text-primary">🔧 Pedro - Oficina Mecânica</h2>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card p-3 shadow text-white" style="background-color: #1e1e1e;">
+        <h5 class="card-title mb-3">{{ editando ? 'Editar Registro' : 'Novo Cadastro' }}</h5>
+        
+        <form #form="ngForm" (ngSubmit)="salvar()">
+          
+          <div class="mb-2">
+            <input type="text" class="form-control" [(ngModel)]="veiculo.nomeCliente" name="cliente" 
+                   placeholder="Nome Cliente" pattern="^[A-Za-zÀ-ÿ ]+$" required #nome="ngModel">
+            <div *ngIf="nome.invalid && nome.touched" class="text-danger small">Somente letras permitidas.</div>
+          </div>
+
+          <input type="text" class="form-control mb-2" [(ngModel)]="veiculo.endereco" name="end" placeholder="Endereço">
+
+          <div class="mb-2">
+            <input type="text" class="form-control" [(ngModel)]="veiculo.telefone" name="tel" 
+                   placeholder="Telefone" pattern="^[0-9]+$" #tel="ngModel">
+            <div *ngIf="tel.invalid && tel.touched" class="text-danger small">Somente números permitidos.</div>
+          </div>
+
+          <input type="text" class="form-control mb-2" [(ngModel)]="veiculo.nomeCarro" name="carro" placeholder="Nome Carro" required>
+          <input type="text" class="form-control mb-2" [(ngModel)]="veiculo.placa" name="placa" placeholder="Placa" required>
+
+          <div class="mb-2">
+            <textarea class="form-control" [(ngModel)]="veiculo.servico" name="serv" 
+                      placeholder="Serviço" pattern="^[A-Za-zÀ-ÿ ]+$" #serv="ngModel"></textarea>
+            <div *ngIf="serv.invalid && serv.touched" class="text-danger small">Descreva o serviço apenas com letras.</div>
+          </div>
+
+          <div class="input-group mb-2">
+            <span class="input-group-text bg-dark text-white border-secondary">R$</span>
+            <input type="number" class="form-control" [(ngModel)]="veiculo.preco" name="preco" placeholder="Total">
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 mt-2" [disabled]="!form.valid">
+            {{ editando ? 'Atualizar Registro' : 'Salvar Registro' }}
+          </button>
+          
+          <button type="button" class="btn btn-outline-secondary w-100 mt-2" (click)="cancelar()" *ngIf="editando">
+            Cancelar Edição
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card p-3 shadow text-white" style="background-color: #1e1e1e;">
+        <table class="table table-hover table-dark mb-0">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Carro / Placa</th>
+              <th>Preço</th>
+              <th class="text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of lista">
+              <td>{{ item.nomeCliente }}</td>
+              <td>{{ item.nomeCarro }} <small class="text-muted">({{ item.placa }})</small></td>
+              <td class="text-success fw-bold">{{ item.preco | currency:'BRL' }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-warning me-2" (click)="editar(item)" title="Editar">✏️</button>
+                <button class="btn btn-sm btn-danger" (click)="excluir(item.id)" title="Excluir">🗑️</button>
+              </td>
+            </tr>
+            <tr *ngIf="lista.length === 0">
+              <td colspan="4" class="text-center text-muted">Nenhum veículo cadastrado na oficina.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
